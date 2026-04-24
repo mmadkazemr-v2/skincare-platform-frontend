@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+    experimental: {
+        optimizeCss: true,
+        optimizePackageImports: ["@tanstack/react-query", "zustand"],
+    },
 };
 
 export default nextConfig;
