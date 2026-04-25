@@ -1,37 +1,27 @@
-﻿export type PipelineContext = {
-    request: any;
-    type: "command" | "query";
-};
-
-export type PipelineHandler = (
-    ctx: PipelineContext,
-    next: () => Promise<any>
-) => Promise<any>;
-
-export class Pipeline {
-    private middlewares: PipelineHandler[] = [];
-
-    use(middleware: PipelineHandler) {
-        this.middlewares.push(middleware);
-    }
-
-    async execute(ctx: PipelineContext, final: () => Promise<any>) {
-        let index = -1;
-
-        const runner = async (i: number): Promise<any> => {
-            if (i <= index) throw new Error("Pipeline repeated next() call");
-            index = i;
-
-            const middleware = this.middlewares[i];
-            if (middleware) {
-                return middleware(ctx, () => runner(i + 1));
-            }
-
-            return final();
-        };
-
-        return runner(0);
-    }
+export interface IPipelineMiddleware<TContext> {
+  execute(context: TContext, next: () => Promise<void>): Promise<void>;
 }
 
-export const pipeline = new Pipeline();
+export class Pipeline<TContext> {
+  private middlewares: IPipelineMiddleware<TContext>[] = [];
+
+  use(middleware: IPipelineMiddleware<TContext>): this {
+    this.middlewares.push(middleware);
+    return this;
+  }
+
+  async execute(context: TContext): Promise<void> {
+    let index = 0;
+
+    const next = async (): Promise<void> => {
+      if (index >= this.middlewares.length) {
+        return;
+      }
+
+      const middleware = this.middlewares[index++];
+      await middleware.execute(context, next);
+    };
+
+    await next();
+  }
+}

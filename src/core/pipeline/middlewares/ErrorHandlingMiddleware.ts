@@ -1,13 +1,23 @@
-﻿import { PipelineHandler } from "../Pipeline";
+import { IPipelineMiddleware } from '../Pipeline';
+import { logger } from '../../logging/logger';
 
-export const ErrorHandlingMiddleware: PipelineHandler = async (ctx, next) => {
+export interface ErrorHandlingContext {
+  operation: string;
+  [key: string]: any;
+}
+
+export class ErrorHandlingMiddleware implements IPipelineMiddleware<ErrorHandlingContext> {
+  async execute(context: ErrorHandlingContext, next: () => Promise<void>): Promise<void> {
     try {
-        return await next();
-    } catch (err: any) {
-        return {
-            success: false,
-            error: err.message ?? "Unknown error",
-            status: err.status ?? 500
-        };
+      await next();
+    } catch (error) {
+      logger.error(
+        `Error in operation: ${context.operation}`,
+        error as Error,
+        { context }
+      );
+
+      throw error;
     }
-};
+  }
+}

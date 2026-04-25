@@ -1,13 +1,23 @@
-﻿export type ApiSuccess<T> = {
-    success: true;
-    data: T;
-    status: number;
-};
+export interface ApiResponse<T = unknown> {
+  data: T;
+  message?: string;
+  success: boolean;
+  timestamp?: string;
+}
 
-export type ApiError = {
-    success: false;
-    error: string;
-    status: number;
-};
+export interface ApiError {
+  message: string;
+  code?: string;
+  statusCode?: number;
+  errors?: Record<string, string[]>;
+  timestamp?: string;
+}
 
-export type ApiResponse<T> = ApiSuccess<T> | ApiError;
+export interface PaginatedApiResponse<T> extends ApiResponse<T[]> {
+  pagination: {
+    page: number;
+    perPage: number;
+    total: number;
+    totalPages: number;
+  };
+}

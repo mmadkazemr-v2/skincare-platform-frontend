@@ -1,13 +1,27 @@
-﻿import { PipelineHandler } from "../Pipeline";
+import { IPipelineMiddleware } from '../Pipeline';
+import { logger } from '../../logging/logger';
 
-export const PerformanceMiddleware: PipelineHandler = async (ctx, next) => {
-    const start = performance.now();
+export interface PerformanceContext {
+  operation: string;
+  startTime?: number;
+  [key: string]: any;
+}
 
-    const result = await next();
+export class PerformanceMiddleware implements IPipelineMiddleware<PerformanceContext> {
+  constructor(private thresholdMs: number = 1000) {}
 
-    const end = performance.now();
+  async execute(context: PerformanceContext, next: () => Promise<void>): Promise<void> {
+    context.startTime = Date.now();
 
-    console.log(`⏱ Pipeline took ${end - start}ms`, ctx.type);
+    await next();
 
-    return result;
-};
+    const duration = Date.now() - context.startTime;
+
+    if (duration > this.thresholdMs) {
+      logger.warn(`Slow operation detected: ${context.operation}`, {
+        duration,
+        threshold: this.thresholdMs,
+      });
+    }
+  }
+}

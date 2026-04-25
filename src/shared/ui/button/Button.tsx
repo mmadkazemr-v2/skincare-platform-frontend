@@ -1,7 +1,7 @@
 ﻿"use client";
 
 import React from "react";
-import {cn} from "@/src/shared/utils/cn";
+import {cn} from "@/shared/utils/cn";
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
     variant?: "primary" | "secondary" | "danger" | "ghost";

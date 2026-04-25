@@ -1,25 +1,42 @@
-﻿import { pipeline } from "../pipeline/Pipeline";
-import {Handler} from "@/src/core/mediator/types";
+import { IRequest, IRequestHandler, INotification, INotificationHandler } from './types';
 
-class Mediator {
-    private handlers = new Map<string, Handler<any, any>>();
+export class Mediator {
+  private handlers = new Map<string, IRequestHandler<any, any>>();
+  private notificationHandlers = new Map<string, INotificationHandler<any>[]>();
 
-    register<TRequest, TResponse>(
-        key: string,
-        handler: Handler<TRequest, TResponse>
-    ) {
-        this.handlers.set(key, handler);
+  registerHandler<TRequest extends IRequest<TResponse>, TResponse>(
+    requestType: string,
+    handler: IRequestHandler<TRequest, TResponse>
+  ): void {
+    this.handlers.set(requestType, handler);
+  }
+
+  registerNotificationHandler<TNotification extends INotification>(
+    notificationType: string,
+    handler: INotificationHandler<TNotification>
+  ): void {
+    const handlers = this.notificationHandlers.get(notificationType) || [];
+    handlers.push(handler);
+    this.notificationHandlers.set(notificationType, handlers);
+  }
+
+  async send<TResponse>(request: IRequest<TResponse>): Promise<TResponse> {
+    const handler = this.handlers.get(request.requestType);
+
+    if (!handler) {
+      throw new Error(`No handler registered for request type: ${request.requestType}`);
     }
 
-    async send<TResponse>(key: string, request: any): Promise<TResponse> {
-        const handler = this.handlers.get(key);
-        if (!handler) throw new Error(`No handler registered for ${key}`);
+    return handler.handle(request);
+  }
 
-        return pipeline.execute(
-            { request, type: "command" },
-            () => handler(request)
-        );
-    }
+  async publish<TNotification extends INotification>(
+    notification: TNotification
+  ): Promise<void> {
+    const handlers = this.notificationHandlers.get(notification.notificationType) || [];
+
+    await Promise.all(handlers.map((handler) => handler.handle(notification)));
+  }
 }
 
 export const mediator = new Mediator();

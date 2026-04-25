@@ -1,0 +1,1 @@
+export { DiseaseMapper } from './DiseaseMapper';

@@ -1,16 +1,16 @@
-import {Card} from "@/src/shared/ui/card/Card";
-import {Input} from "@/src/shared/ui/input/Input";
-import {Button} from "@/src/shared/ui/button/Button";
-import {Skeleton} from "@/src/shared/ui/skeleton/Skeleton";
-import {Text} from "@/src/shared/ui/typography/Text";
+import {Card} from "@/shared/ui/card/Card";
+import {TextArea} from "@/shared/ui/typography/TextArea";
+import {Input} from "@/shared/ui/input/Input";
+import {Button} from "@/shared/ui/button/Button";
+import {Skeleton} from "@/shared/ui/skeleton/Skeleton";
 
 export default function HomePage() {
     return (
         <div className="space-y-6 py-6">
-            <Text variant="title">SkinCare Platform</Text>
+            <TextArea variant="title">SkinCare Platform</TextArea>
 
             <Card className="space-y-4">
-                <Text>Test UI Components</Text>
+                <TextArea>Test UI Components</TextArea>
 
                 <Input placeholder="نام کاربر..."/>
 

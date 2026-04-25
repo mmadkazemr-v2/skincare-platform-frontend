@@ -1,15 +1,46 @@
-﻿class Container {
-    private singletons = new Map<string, any>();
+type Constructor<T = any> = new (...args: any[]) => T;
+type Factory<T = any> = () => T;
 
-    register<T>(key: string, instance: T) {
-        this.singletons.set(key, instance);
+export class Container {
+  private services = new Map<string, any>();
+  private factories = new Map<string, Factory>();
+
+  register<T>(key: string, instance: T): void {
+    this.services.set(key, instance);
+  }
+
+  registerFactory<T>(key: string, factory: Factory<T>): void {
+    this.factories.set(key, factory);
+  }
+
+  registerSingleton<T>(key: string, constructor: Constructor<T>, ...args: any[]): void {
+    const instance = new constructor(...args);
+    this.register(key, instance);
+  }
+
+  resolve<T>(key: string): T {
+    if (this.services.has(key)) {
+      return this.services.get(key) as T;
     }
 
-    resolve<T>(key: string): T {
-        const instance = this.singletons.get(key);
-        if (!instance) throw new Error(`Dependency ${key} not found`);
-        return instance;
+    if (this.factories.has(key)) {
+      const factory = this.factories.get(key)!;
+      const instance = factory();
+      this.services.set(key, instance);
+      return instance as T;
     }
+
+    throw new Error(`Service not found: ${key}`);
+  }
+
+  has(key: string): boolean {
+    return this.services.has(key) || this.factories.has(key);
+  }
+
+  clear(): void {
+    this.services.clear();
+    this.factories.clear();
+  }
 }
 
 export const container = new Container();

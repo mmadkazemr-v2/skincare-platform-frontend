@@ -1,0 +1,1 @@
+export { DiseasesPage } from './DiseasesPage';

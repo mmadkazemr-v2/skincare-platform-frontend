@@ -1,19 +1,32 @@
 "use client";
 
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
-import { useState } from "react";
+import { useEffect } from "react";
 
-export default function Providers({ children }: { children: React.ReactNode }) {
-    // Create QueryClient only once (required for React Server Components)
-    const [queryClient] = useState(() => new QueryClient());
+import { queryClient } from "@/core/query/queryClient";
+import { ErrorBoundary } from "@/core/errors/ErrorBoundary";
+import { bootstrap } from "@/core/bootstrap";
+import { ToastContainer } from "@/shared/ui/feedback/toast";
 
-    return (
-        <QueryClientProvider client={queryClient}>
-            {children}
+export default function Providers({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  useEffect(() => {
+    bootstrap();
+  }, []);
 
-            {/* React Query Devtools only in development */}
-            {process.env.NODE_ENV === "development" && <ReactQueryDevtools />}
-        </QueryClientProvider>
-    );
+  return (
+    <ErrorBoundary>
+      <QueryClientProvider client={queryClient}>
+        {children}
+        <ToastContainer />
+        {process.env.NODE_ENV === 'development' && (
+          <ReactQueryDevtools initialIsOpen={false} />
+        )}
+      </QueryClientProvider>
+    </ErrorBoundary>
+  );
 }
