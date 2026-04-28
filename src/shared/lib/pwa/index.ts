@@ -4,9 +4,12 @@ export interface BeforeInstallPromptEvent extends Event {
 }
 
 let deferredPrompt: BeforeInstallPromptEvent | null = null;
+let pwaInitialized = false;
+let swRegistrationPromise: Promise<ServiceWorkerRegistration | null> | null = null;
 
 export function initPWA() {
-  if (typeof window === 'undefined') return;
+  if (typeof window === 'undefined' || pwaInitialized) return;
+  pwaInitialized = true;
 
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
@@ -16,6 +19,8 @@ export function initPWA() {
   window.addEventListener('appinstalled', () => {
     deferredPrompt = null;
   });
+
+  void registerServiceWorker();
 }
 
 export async function installPWA(): Promise<boolean> {
@@ -44,9 +49,34 @@ export async function registerServiceWorker(swPath = '/sw.js'): Promise<ServiceW
     return null;
   }
 
+  if (swRegistrationPromise) {
+    return swRegistrationPromise;
+  }
+
+  swRegistrationPromise = (async () => {
+    try {
+      const registration = await navigator.serviceWorker.register(swPath, { scope: '/' });
+
+      registration.addEventListener('updatefound', () => {
+        const installingWorker = registration.installing;
+        if (!installingWorker) return;
+
+        installingWorker.addEventListener('statechange', () => {
+          if (installingWorker.state === 'installed' && navigator.serviceWorker.controller) {
+            window.dispatchEvent(new CustomEvent('pwa:update-ready'));
+          }
+        });
+      });
+
+      return registration;
+    } catch (error) {
+      console.error('Service Worker registration failed:', error);
+      return null;
+    }
+  })();
+
   try {
-    const registration = await navigator.serviceWorker.register(swPath);
-    return registration;
+    return await swRegistrationPromise;
   } catch (error) {
     console.error('Service Worker registration failed:', error);
     return null;

@@ -1,80 +1,103 @@
-import React, { useEffect } from 'react';
-import { cn } from '../../../utils/cn';
+"use client";
+
+import React, { useEffect } from "react";
+import { cn } from "@/shared/utils/cn";
 
 export interface ModalProps {
-  isOpen: boolean;
+  open?: boolean;
+  isOpen?: boolean;
   onClose: () => void;
   title?: string;
+  description?: string;
   children: React.ReactNode;
-  size?: 'sm' | 'md' | 'lg' | 'xl';
+  size?: "sm" | "md" | "lg" | "xl";
   closeOnOverlay?: boolean;
+  className?: string;
+  panelClassName?: string;
+  showCloseButton?: boolean;
 }
 
 export const Modal: React.FC<ModalProps> = ({
+  open,
   isOpen,
   onClose,
   title,
+  description,
   children,
-  size = 'md',
+  size = "md",
   closeOnOverlay = true,
+  className,
+  panelClassName,
+  showCloseButton = true,
 }) => {
+  const visible = open ?? isOpen ?? false;
+
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
+    if (!visible) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+
+    window.addEventListener("keydown", handleEscape);
 
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleEscape);
     };
-  }, [isOpen]);
+  }, [visible, onClose]);
 
-  useEffect(() => {
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isOpen) {
-        onClose();
-      }
-    };
-
-    window.addEventListener('keydown', handleEscape);
-    return () => window.removeEventListener('keydown', handleEscape);
-  }, [isOpen, onClose]);
-
-  if (!isOpen) return null;
+  if (!visible) return null;
 
   const sizeStyles = {
-    sm: 'max-w-sm',
-    md: 'max-w-md',
-    lg: 'max-w-lg',
-    xl: 'max-w-xl',
+    sm: "max-w-[360px]",
+    md: "max-w-[480px]",
+    lg: "max-w-[640px]",
+    xl: "max-w-[760px]",
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-      onClick={closeOnOverlay ? onClose : undefined}
-    >
-      <div
-        className={cn(
-          'bg-white rounded-lg shadow-xl w-full',
-          sizeStyles[size]
-        )}
-        onClick={(e) => e.stopPropagation()}
-      >
-        {title && (
-          <div className="flex items-center justify-between px-6 py-4 border-b">
-            <h2 className="text-xl font-semibold">{title}</h2>
-            <button
-              onClick={onClose}
-              className="text-gray-400 hover:text-gray-600 transition-colors"
-              aria-label="Close"
-            >
-              ✕
-            </button>
-          </div>
-        )}
-        <div className="px-6 py-4">{children}</div>
+    <div className={cn("fixed inset-0 z-[80]", className)} role="dialog" aria-modal="true">
+      <button
+        type="button"
+        aria-label="Close modal"
+        className="absolute inset-0 h-full w-full cursor-default bg-black/45"
+        onClick={closeOnOverlay ? onClose : undefined}
+      />
+
+      <div className="fixed inset-0 flex items-center justify-center p-4">
+        <div
+          className={cn(
+            "relative max-h-[90vh] w-[90%] overflow-y-auto rounded-[16px] bg-white p-6 shadow-[0_20px_40px_rgba(0,0,0,0.15)]",
+            sizeStyles[size],
+            panelClassName
+          )}
+        >
+          {(title || description || showCloseButton) && (
+            <div className="mb-4 flex items-start justify-between gap-3">
+              <div className="space-y-1">
+                {title && <h2 className="text-h3 text-neutral-900">{title}</h2>}
+                {description && <p className="text-body2 text-neutral-600">{description}</p>}
+              </div>
+
+              {showCloseButton && (
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="rounded-full p-2 text-neutral-600 transition-colors hover:bg-neutral-100"
+                  aria-label="Close"
+                >
+                  x
+                </button>
+              )}
+            </div>
+          )}
+
+          {children}
+        </div>
       </div>
     </div>
   );

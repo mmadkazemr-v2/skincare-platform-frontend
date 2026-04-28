@@ -1,5 +1,5 @@
 import React from 'react';
-import { Disease } from '../../domain/entities/Disease';
+import { Disease } from '@/modules/disease';
 import { Card } from '@/shared/ui/card/Card';
 
 interface DiseaseCardProps {
@@ -7,11 +7,11 @@ interface DiseaseCardProps {
   onClick?: () => void;
 }
 
-export const DiseaseCard: React.FC<DiseaseCardProps> = ({ disease, onClick }) => {
+const DiseaseCard: React.FC<DiseaseCardProps> = ({ disease, onClick }) => {
   const severityColors = {
-    mild: 'bg-green-100 text-green-800',
-    moderate: 'bg-yellow-100 text-yellow-800',
-    severe: 'bg-red-100 text-red-800',
+    mild: 'bg-success-100 text-success-800',
+    moderate: 'bg-warning-100 text-warning-800',
+    severe: 'bg-error-100 text-error-800',
   };
 
   return (
@@ -32,18 +32,18 @@ export const DiseaseCard: React.FC<DiseaseCardProps> = ({ disease, onClick }) =>
             {disease.severity}
           </span>
         </div>
-        <p className="text-gray-600 text-sm mb-3 line-clamp-2">{disease.description}</p>
+        <p className="text-neutral-600 text-sm mb-3 line-clamp-2">{disease.description}</p>
         <div className="flex flex-wrap gap-1">
           {disease.symptoms.slice(0, 3).map((symptom, index) => (
             <span
               key={index}
-              className="px-2 py-1 bg-gray-100 text-gray-700 text-xs rounded"
+              className="px-2 py-1 bg-neutral-100 text-neutral-700 text-xs rounded"
             >
               {symptom}
             </span>
           ))}
           {disease.symptoms.length > 3 && (
-            <span className="px-2 py-1 text-gray-500 text-xs">
+            <span className="px-2 py-1 text-neutral-500 text-xs">
               +{disease.symptoms.length - 3}
             </span>
           )}
@@ -52,3 +52,4 @@ export const DiseaseCard: React.FC<DiseaseCardProps> = ({ disease, onClick }) =>
     </Card>
   );
 };
+export default DiseaseCard

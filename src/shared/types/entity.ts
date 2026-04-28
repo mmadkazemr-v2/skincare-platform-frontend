@@ -1,10 +1,10 @@
 import { BaseEntity } from './base';
 
-export interface User extends BaseEntity {
+export interface Expert extends BaseEntity {
   email: string;
   name: string;
   avatar?: string;
-  role: 'user' | 'admin';
+  role: 'expert' | 'owner';
 }
 
 export interface Product extends BaseEntity {

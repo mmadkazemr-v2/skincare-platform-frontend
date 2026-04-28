@@ -1,11 +1,11 @@
 import { container } from '@/core/di/container';
 import { mediator } from '@/core/mediator/Mediator';
 import { DiseaseRepositoryImpl } from '../repositories/DiseaseRepositoryImpl';
-import { GetAllDiseasesQueryHandler } from '../../application/queries/GetAllDiseasesQuery';
-import { GetDiseaseByIdQueryHandler } from '../../application/queries/GetDiseaseByIdQuery';
-import { CreateDiseaseCommandHandler } from '../../application/commands/CreateDiseaseCommand';
-import { UpdateDiseaseCommandHandler } from '../../application/commands/UpdateDiseaseCommand';
-import { DeleteDiseaseCommandHandler } from '../../application/commands/DeleteDiseaseCommand';
+import { GetAllDiseasesQueryHandler } from '../../application/queries/get-all/GetAllDiseasesQuery';
+import { GetDiseaseByIdQueryHandler } from '../../application/queries/get-by-id/GetDiseaseByIdQuery';
+import { CreateDiseaseCommandHandler } from '../../application/commands';
+import { UpdateDiseaseCommandHandler } from '../../application/commands';
+import { DeleteDiseaseCommandHandler } from '../../application/commands';
 
 export function setupDiseaseModule() {
   // Register Repository

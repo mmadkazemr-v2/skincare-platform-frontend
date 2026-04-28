@@ -4,7 +4,7 @@ export interface EventMap {
   'toast:show': { message: string; type: 'success' | 'error' | 'info' | 'warning' };
   'modal:open': { id: string; props?: Record<string, unknown> };
   'modal:close': { id: string };
-  'auth:login': { userId: string };
+  'auth:login': { expertId: string };
   'auth:logout': void;
 }
 

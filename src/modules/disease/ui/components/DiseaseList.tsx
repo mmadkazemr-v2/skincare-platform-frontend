@@ -1,6 +1,6 @@
 import React from 'react';
-import { Disease } from '@/src/modules/disease';
-import { DiseaseCard } from './DiseaseCard';
+import { Disease } from '@/modules/disease';
+import DiseaseCard from './DiseaseCard';
 import { Spinner } from '@/shared/ui/feedback/spinner';
 
 interface DiseaseListProps {
@@ -24,7 +24,7 @@ export const DiseaseList: React.FC<DiseaseListProps> = ({
 
   if (diseases.length === 0) {
     return (
-      <div className="text-center py-12 text-gray-500">
+      <div className="text-center py-12 text-neutral-500">
         هیچ بیماری یافت نشد
       </div>
     );

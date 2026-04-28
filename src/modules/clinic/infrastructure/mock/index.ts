@@ -1,0 +1,1 @@
+export { mockClinicGateway } from "./MockClinicGateway";

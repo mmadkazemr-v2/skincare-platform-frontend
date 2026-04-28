@@ -7,14 +7,19 @@ export function TextArea({
   className,
 }: {
   children: React.ReactNode;
-  variant?: "title" | "subtitle" | "body" | "small";
+  variant?: "h1" | "h2" | "h3" | "title" | "subtitle" | "body" | "body2" | "small" | "caption";
   className?: string;
 }) {
   const styles = {
-    title: "text-xl font-semibold",
-    subtitle: "text-lg font-medium text-gray-700",
-    body: "text-base text-gray-800",
-    small: "text-sm text-gray-600",
+    h1: "text-h1 text-neutral-900",
+    h2: "text-h2 text-neutral-800",
+    h3: "text-h3 text-neutral-800",
+    title: "text-h1 text-neutral-900",
+    subtitle: "text-h3 text-neutral-800",
+    body: "text-body1 text-neutral-800",
+    body2: "text-body2 text-neutral-800",
+    caption: "text-caption text-neutral-600",
+    small: "text-caption text-neutral-600",
   };
 
   return <p className={cn(styles[variant], className)}>{children}</p>;

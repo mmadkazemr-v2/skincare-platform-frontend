@@ -73,3 +73,5 @@ export const validators = {
     message: message || `Maximum value is ${max}`,
   }),
 };
+
+export * from "./medical";

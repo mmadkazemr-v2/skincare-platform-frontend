@@ -29,10 +29,10 @@ export const useUIStore = create<UIState>()(
 );
 
 export interface AuthState {
-  user: { id: string; name: string; email: string } | null;
+  expert: { id: string; name: string; email: string } | null;
   token: string | null;
   isAuthenticated: boolean;
-  login: (user: any, token: string) => void;
+  login: (expert: { id: string; name: string; email: string }, token: string) => void;
   logout: () => void;
 }
 
@@ -40,11 +40,11 @@ export const useAuthStore = create<AuthState>()(
   devtools(
     persist(
       (set) => ({
-        user: null,
+        expert: null,
         token: null,
         isAuthenticated: false,
-        login: (user, token) => set({ user, token, isAuthenticated: true }),
-        logout: () => set({ user: null, token: null, isAuthenticated: false }),
+        login: (expert, token) => set({ expert, token, isAuthenticated: true }),
+        logout: () => set({ expert: null, token: null, isAuthenticated: false }),
       }),
       {
         name: 'auth-storage',

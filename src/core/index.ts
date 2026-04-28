@@ -26,7 +26,6 @@ export { PerformanceMiddleware } from './pipeline/middlewares/PerformanceMiddlew
 
 // Events
 export { eventBus, EventBus } from './events/EventBus';
-export type { EventCallback } from './events/EventBus';
 export type { DomainEvent, EventHandler, EventPublisher, EventSubscriber } from './events/types';
 
 // Query

@@ -1,36 +1,158 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# پلتفرم مراقبت از پوست (SkinCare Platform)
 
-## Getting Started
+پلتفرم هوشمند تشخیص و مراقبت از بیماری‌های پوستی با استفاده از هوش مصنوعی
 
-First, run the development server:
+## ویژگی‌ها
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+### 🏠 صفحه اصلی
+- دسترسی سریع به امکانات اصلی
+- نمایش بیماری‌های شایع
+- جستجوی بیماری‌ها و علائم
+- دکمه‌های دسترسی سریع (اسکن، مشاوره فوری، مراقبت روزانه)
+
+### 📸 اسکن پوست
+- آپلود تصویر از پوست
+- تحلیل هوشمند تصویر
+- تشخیص بیماری با درصد اطمینان
+- نمایش توصیه‌های درمانی
+- ذخیره نتایج
+
+### 📋 تاریخچه
+- مشاهده سوابق اسکن‌ها
+- تاریخچه مشاوره‌ها
+- فیلتر و جستجو در سوابق
+- دسته‌بندی با تب‌ها
+
+### 👤 پروفایل
+- مدیریت اطلاعات شخصی
+- نمایش آمار استفاده
+- تنظیمات برنامه
+- مدیریت حریم خصوصی
+
+### 🔐 احراز هویت
+- صفحه ورود
+- صفحه ثبت‌نام
+- ورود با گوگل
+
+### 📚 بیماری‌های پوستی
+- لیست کامل بیماری‌ها
+- دسته‌بندی بر اساس نوع
+- جستجو در بیماری‌ها و علائم
+- اطلاعات تخصصی هر بیماری
+
+## کامپوننت‌های UI
+
+### پایه
+- `Button` - دکمه با انواع مختلف
+- `Input` - فیلد ورودی
+- `Card` - کارت
+- `Badge` - نشان
+- `Avatar` - آواتار
+- `Select` - انتخابگر
+
+### پیشرفته
+- `Tabs` - تب‌ها
+- `SearchBar` - نوار جستجو
+- `BottomNav` - نوار ناوبری پایین
+- `Modal` - مودال
+- `Toast` - اعلان
+- `Spinner` - لودینگ
+- `Skeleton` - اسکلتون
+
+### آیکون‌ها
+- `HomeIcon`
+- `ScanIcon`
+- `HistoryIcon`
+- `ProfileIcon`
+- `SearchIcon`
+- `PlusIcon`
+- `ChevronRightIcon`
+- `HeartIcon`
+- `AlertIcon`
+
+## ساختار پروژه
+
+```
+src/
+├── app/
+│   ├── (auth)/          # صفحات احراز هویت
+│   │   ├── login/
+│   │   └── register/
+│   ├── (main)/          # صفحات اصلی
+│   │   ├── scan/
+│   │   ├── history/
+│   │   ├── profile/
+│   │   └── diseases/
+│   ├── layout.tsx
+│   └── page.tsx
+├── shared/
+│   ├── ui/              # کامپوننت‌های UI
+│   │   ├── button/
+│   │   ├── input/
+│   │   ├── card/
+│   │   ├── badge/
+│   │   ├── tabs/
+│   │   ├── search-bar/
+│   │   ├── bottom-nav/
+│   │   ├── icons/
+│   │   └── ...
+│   ├── hooks/           # هوک‌های سفارشی
+│   └── utils/           # توابع کمکی
+├── modules/
+│   └── disease/         # ماژول بیماری‌ها
+└── core/                # هسته برنامه
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## نصب و راه‌اندازی
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+# نصب وابستگی‌ها
+npm install
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# اجرای محیط توسعه
+npm run dev
 
-## Learn More
+# بیلد برای پروداکشن
+npm run build
 
-To learn more about Next.js, take a look at the following resources:
+# اجرای پروداکشن
+npm start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## تکنولوژی‌ها
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Next.js 15** - فریمورک React
+- **TypeScript** - زبان برنامه‌نویسی
+- **Tailwind CSS** - استایل‌دهی
+- **React Query** - مدیریت state سرور
+- **Zustand** - مدیریت state کلاینت
 
-## Deploy on Vercel
+## ویژگی‌های PWA
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- نصب روی موبایل
+- کار آفلاین
+- اعلان‌های Push
+- بهینه‌سازی برای موبایل
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## مسیرها
+
+- `/` - صفحه اصلی
+- `/scan` - اسکن پوست
+- `/history` - تاریخچه
+- `/profile` - پروفایل
+- `/diseases` - بیماری‌های پوستی
+- `/login` - ورود
+- `/register` - ثبت‌نام
+
+## توسعه
+
+این پروژه با معماری Clean Architecture و DDD طراحی شده است:
+
+- **Domain Layer**: موجودیت‌ها و قوانین کسب‌وکار
+- **Application Layer**: سرویس‌ها و use case‌ها
+- **Infrastructure Layer**: پیاده‌سازی‌های فنی
+- **Presentation Layer**: UI و کامپوننت‌ها
+
+## مجوز
+
+این پروژه تحت مجوز MIT منتشر شده است.

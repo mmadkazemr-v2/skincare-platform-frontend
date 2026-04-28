@@ -13,8 +13,8 @@ export const PageHeader: React.FC<PageHeaderProps> = ({ title, description, acti
     <div className={cn('mb-8', className)}>
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">{title}</h1>
-          {description && <p className="mt-2 text-gray-600">{description}</p>}
+          <h1 className="text-3xl font-bold text-neutral-900">{title}</h1>
+          {description && <p className="mt-2 text-neutral-600">{description}</p>}
         </div>
         {actions && <div className="flex items-center gap-2">{actions}</div>}
       </div>

@@ -1,3 +1,6 @@
-export {CreateDiseaseCommand} from './Create/CreateDiseaseCommand';
-export {UpdateDiseaseCommand} from './Update/UpdateDiseaseCommand';
-export {DeleteDiseaseCommand} from './Delete/DeleteDiseaseCommand';
+export { CreateDiseaseCommand } from './create/CreateDiseaseCommand';
+export { CreateDiseaseCommandHandler } from './create/CreateDiseaseCommandHandler';
+export { UpdateDiseaseCommand } from './update/UpdateDiseaseCommand';
+export { UpdateDiseaseCommandHandler } from './update/UpdateDiseaseCommandHandler';
+export { DeleteDiseaseCommand } from './delete/DeleteDiseaseCommand';
+export { DeleteDiseaseCommandHandler } from './delete/DeleteDiseaseCommandHandler';

@@ -1,11 +1,11 @@
-import { Disease } from '../../domain/entities/Disease';
-import { GetAllDiseasesQuery } from '../queries/GetAllDiseasesQuery';
-import { GetDiseaseByIdQuery } from '../queries/GetDiseaseByIdQuery';
-import { CreateDiseaseCommand } from '../commands/CreateDiseaseCommand';
-import { UpdateDiseaseCommand } from '../commands/UpdateDiseaseCommand';
-import { DeleteDiseaseCommand } from '../commands/DeleteDiseaseCommand';
+import { Disease } from '@/modules/disease';
+import { GetAllDiseasesQuery } from '@/modules/disease/application/queries';
+import { GetDiseaseByIdQuery } from '@/modules/disease/application/queries';
+import { CreateDiseaseCommand } from '../commands';
+import { UpdateDiseaseCommand } from '../commands';
+import { DeleteDiseaseCommand } from '../commands';
 import { CreateDiseaseDTO, UpdateDiseaseDTO } from '../../api/disease.api';
-import {mediator} from "@/src/core";
+import {mediator} from "@/core";
 
 export class DiseaseService {
   async getAllDiseases(): Promise<Disease[]> {

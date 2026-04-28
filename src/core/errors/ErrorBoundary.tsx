@@ -35,15 +35,15 @@ export class ErrorBoundary extends React.Component<Props, State> {
       return (
         <div className="min-h-screen flex items-center justify-center p-6">
           <div className="text-center max-w-md">
-            <h1 className="text-2xl font-bold text-red-600 mb-4">
+            <h1 className="text-2xl font-bold text-error-600 mb-4">
               خطایی در سیستم رخ داده است
             </h1>
-            <p className="text-gray-600 mb-6">
+            <p className="text-neutral-600 mb-6">
               {this.state.error?.message || "لطفاً صفحه را رفرش کنید"}
             </p>
             <button
               onClick={() => window.location.reload()}
-              className="px-6 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors"
+              className="px-6 py-2 bg-secondary-500 text-white rounded-lg hover:bg-secondary-600 transition-colors"
             >
               بارگذاری مجدد
             </button>

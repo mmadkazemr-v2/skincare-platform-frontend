@@ -3,8 +3,8 @@ export const QUERY_KEYS = {
   disease: (id: string) => ['diseases', id] as const,
   treatments: ['treatments'] as const,
   treatment: (id: string) => ['treatments', id] as const,
-  patients: ['patients'] as const,
-  patient: (id: string) => ['patients', id] as const,
+  clients: ['clients'] as const,
+  client: (id: string) => ['clients', id] as const,
   products: ['products'] as const,
   product: (id: string) => ['products', id] as const,
 } as const;
