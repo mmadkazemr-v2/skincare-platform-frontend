@@ -1,1 +1,1 @@
-export type { DiseaseRepository } from './DiseaseRepository';
+export type {IDiseaseCommandRepository} from "./IDiseaseCommandRepository";

@@ -14,15 +14,12 @@ interface ConfirmationModalProps {
     cancelLabel?: string;
     destructive?: boolean;
 
-    // جدید: سفارشی‌سازی کلاس‌ها
     confirmButtonClassName?: string;
     cancelButtonClassName?: string;
 
-    // جدید: سفارشی‌سازی سایر props دکمه‌ها (قابل توسعه)
     confirmButtonProps?: Partial<ButtonProps>;
     cancelButtonProps?: Partial<ButtonProps>;
 }
-
 
 export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
                                                                         open,
@@ -40,26 +37,26 @@ export const ConfirmationModal: React.FC<ConfirmationModalProps> = ({
                                                                     }) => {
     return (
         <Modal open={open} onClose={onClose} title={title} description={description}>
-            <div className="mt-2 flex justify-end gap-3">
+            <div className="mt-4 border-t border-neutral-100 pt-3">
+                <div className="flex flex-col gap-2 sm:flex-row-reverse sm:items-center sm:justify-start sm:gap-3">
+                    <Button
+                        variant={destructive ? "destructive" : "primary"}
+                        onClick={onConfirm}
+                        className={`w-full sm:w-auto min-w-[112px] ${confirmButtonClassName ?? ""}`}
+                        {...confirmButtonProps}
+                    >
+                        {confirmLabel}
+                    </Button>
 
-                <Button
-                    variant="secondary"
-                    onClick={onClose}
-                    className={cancelButtonClassName}
-                    {...cancelButtonProps}
-                >
-                    {cancelLabel}
-                </Button>
-
-                <Button
-                    variant={destructive ? "destructive" : "primary"}
-                    onClick={onConfirm}
-                    className={confirmButtonClassName}
-                    {...confirmButtonProps}
-                >
-                    {confirmLabel}
-                </Button>
-
+                    <Button
+                        variant="secondary"
+                        onClick={onClose}
+                        className={`w-full sm:w-auto min-w-[112px] ${cancelButtonClassName ?? ""}`}
+                        {...cancelButtonProps}
+                    >
+                        {cancelLabel}
+                    </Button>
+                </div>
             </div>
         </Modal>
     );

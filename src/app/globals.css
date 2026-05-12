@@ -96,3 +96,12 @@ textarea {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-neutral-800);
 }
+
+/* Hide scrollbar but keep scroll */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE/Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;             /* Chrome/Safari */
+}

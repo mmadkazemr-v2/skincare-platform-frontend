@@ -4,8 +4,23 @@ import { ApiResponse } from '@/core/http';
 export interface DiseaseDTO {
   id: string;
   name: string;
+  englishName: string;
+  category: string;
+  prevalence: string;
   description: string;
   symptoms: string[];
+  causes?: string[];
+  treatments?: Array<{
+    type: string;
+    items: string[];
+  }>;
+  prevention?: string[];
+  statistics?: {
+    prevalence: string;
+    ageRange: string;
+    gender: string;
+    chronic: string;
+  };
   severity: 'mild' | 'moderate' | 'severe';
   imageUrl?: string;
   createdAt: string;
@@ -14,16 +29,46 @@ export interface DiseaseDTO {
 
 export interface CreateDiseaseDTO {
   name: string;
+  englishName: string;
+  category: string;
+  prevalence: string;
   description: string;
   symptoms: string[];
+  causes?: string[];
+  treatments?: Array<{
+    type: string;
+    items: string[];
+  }>;
+  prevention?: string[];
+  statistics?: {
+    prevalence: string;
+    ageRange: string;
+    gender: string;
+    chronic: string;
+  };
   severity: 'mild' | 'moderate' | 'severe';
   imageUrl?: string;
 }
 
 export interface UpdateDiseaseDTO {
   name?: string;
+  englishName: string;
+  category?: string;
+  prevalence?: string;
   description?: string;
   symptoms?: string[];
+  causes?: string[];
+  treatments?: Array<{
+    type: string;
+    items: string[];
+  }>;
+  prevention?: string[];
+  statistics?: {
+    prevalence: string;
+    ageRange: string;
+    gender: string;
+    chronic: string;
+  };
   severity?: 'mild' | 'moderate' | 'severe';
   imageUrl?: string;
 }

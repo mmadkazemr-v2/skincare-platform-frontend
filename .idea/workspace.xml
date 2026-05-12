@@ -4,65 +4,78 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="69294171-1364-45cb-895f-5a8326e7c218" name="Changes" comment="FEATURE: Initial base and Disease feature">
-      <change afterPath="$PROJECT_DIR$/docs/ui/Input.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docs/ui/analysis.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docs/ui/button.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docs/ui/modal.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docs/ui/navigation.md" afterDir="false" />
+    <list default="true" id="69294171-1364-45cb-895f-5a8326e7c218" name="Changes" comment="FEATURE: Add first app icon">
+      <change afterPath="$PROJECT_DIR$/AGENTS.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Promt.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/public/icons/logo.png" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/spec/diseases/CreateDisease_Promt.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/spec/diseases/DeleteDisease.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/spec/diseases/GetAllDiseases_Promt.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/spec/diseases/GetDiseaseById_Promt.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/spec/diseases/UpdateDisease_Promt.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/modules/disease/infrastructure/repositories/DiseaseQueryRepositoryImpl.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/modules/disease/ui/mappers/disease.mapper.ts" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/modules/disease/ui/view-models/GetAllDiseasesResult.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/FIXES.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/SYNTAX_FIXES.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/next.config.js" beforeDir="false" afterPath="$PROJECT_DIR$/next.config.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package-lock.json" beforeDir="false" afterPath="$PROJECT_DIR$/package-lock.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/package.json" beforeDir="false" afterPath="$PROJECT_DIR$/package.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/postcss.config.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/postcss.config.mjs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/manifest.json" beforeDir="false" afterPath="$PROJECT_DIR$/public/manifest.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/public/sw.js" beforeDir="false" afterPath="$PROJECT_DIR$/public/sw.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/public/icons/logo.svg" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(auth)/login/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(auth)/login/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(main)/diseases/[id]/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(main)/diseases/[id]/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(main)/diseases/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(main)/diseases/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(main)/history/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(main)/history/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(main)/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(main)/layout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(main)/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(main)/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/(main)/workspace/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/(main)/workspace/page.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/app/globals.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/globals.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/app/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/layout.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/app/page.tsx" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/core/errors/ErrorBoundary.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/core/errors/ErrorBoundary.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/core/http/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/core/http/index.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/core/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/core/index.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/core/query/queryDefaults.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/core/query/queryDefaults.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/modules/disease/application/commands/Create/CreateDiseaseCommand.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/modules/disease/application/commands/create/CreateDiseaseCommand.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/modules/disease/application/commands/Delete/DeleteDiseaseCommand.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/modules/disease/application/commands/delete/DeleteDiseaseCommand.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/modules/disease/application/commands/Update/UpdateDiseaseCommand.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/modules/disease/application/commands/update/UpdateDiseaseCommand.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modules/disease/api/disease.api.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/modules/disease/api/disease.api.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modules/disease/application/commands/create/CreateDiseaseCommand.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modules/disease/application/commands/create/CreateDiseaseCommandHandler.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modules/disease/application/commands/delete/DeleteDiseaseCommand.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modules/disease/application/commands/delete/DeleteDiseaseCommandHandler.ts" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/src/modules/disease/application/commands/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/modules/disease/application/commands/index.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/modules/disease/application/queries/GetAllDiseasesQuery.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/modules/disease/application/queries/get-all/GetAllDiseasesQuery.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/modules/disease/application/queries/GetDiseaseByIdQuery.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/modules/disease/application/queries/get-by-id/GetDiseaseByIdQuery.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/modules/disease/application/queries/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/modules/disease/application/queries/index.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/modules/disease/application/services/DiseaseService.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/modules/disease/application/services/DiseaseService.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modules/disease/application/commands/update/UpdateDiseaseCommand.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modules/disease/application/commands/update/UpdateDiseaseCommandHandler.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modules/disease/application/queries/get-all/GetAllDiseasesQuery.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modules/disease/application/queries/get-by-id/GetDiseaseByIdQuery.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modules/disease/application/queries/index.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modules/disease/application/services/DiseaseService.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modules/disease/application/services/index.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modules/disease/domain/entities/Disease.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/modules/disease/domain/entities/Disease.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modules/disease/domain/entities/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/modules/disease/domain/entities/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modules/disease/domain/repositories/DiseaseRepository.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modules/disease/domain/repositories/index.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modules/disease/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/modules/disease/index.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/modules/disease/infrastructure/di/setup.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/modules/disease/infrastructure/di/setup.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/modules/disease/infrastructure/mappers/DiseaseMapper.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/modules/disease/infrastructure/mappers/DiseaseMapper.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/modules/disease/ui/components/DiseaseCard.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/modules/disease/ui/components/DiseaseCard.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/modules/disease/ui/components/DiseaseList.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/modules/disease/ui/components/DiseaseList.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modules/disease/infrastructure/repositories/DiseaseRepositoryImpl.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modules/disease/infrastructure/repositories/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/modules/disease/infrastructure/repositories/index.ts" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/modules/disease/ui/components/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/modules/disease/ui/components/index.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/shared/hooks/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/hooks/index.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/shared/lib/pwa/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/lib/pwa/index.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/shared/lib/store/ui-store.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/lib/store/ui-store.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/shared/lib/validator/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/lib/validator/index.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/shared/types/entity.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/types/entity.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/shared/types/events.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/types/events.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modules/disease/ui/hooks/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/modules/disease/ui/hooks/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modules/disease/ui/hooks/useCreateDisease.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modules/disease/ui/hooks/useDiseases.ts" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/modules/disease/ui/pages/DiseasesPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/modules/disease/ui/pages/DiseasesPage.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/shared/ui/button/Button.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/ui/button/Button.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/shared/ui/card/Card.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/ui/card/Card.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/shared/ui/feedback/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/ui/feedback/index.ts" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/shared/ui/feedback/modal/ConfirmationModal.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/ui/feedback/modal/ConfirmationModal.tsx" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/shared/ui/feedback/modal/Modal.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/ui/feedback/modal/Modal.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/shared/ui/feedback/modal/index.ts" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/ui/feedback/modal/index.ts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/shared/ui/feedback/spinner/Spinner.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/ui/feedback/spinner/Spinner.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/shared/ui/feedback/toast/Toast.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/ui/feedback/toast/Toast.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/shared/ui/input/Input.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/ui/input/Input.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/shared/ui/layout/page-header/PageHeader.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/ui/layout/page-header/PageHeader.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/shared/ui/skeleton/Skeleton.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/ui/skeleton/Skeleton.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/shared/ui/typography/TextArea.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/ui/typography/TextArea.tsx" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tsconfig.json" beforeDir="false" afterPath="$PROJECT_DIR$/tsconfig.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/shared/ui/layout/container/Container.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/shared/ui/layout/container/Container.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="ChangesViewManager">
+    <option name="groupingKeys">
+      <option value="directory" />
+      <option value="repository" />
+    </option>
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="TypeScript File" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -101,6 +114,7 @@
 }</component>
   <component name="RecentsManager">
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="E:\Project\skincare-platform-frontend\public\icons" />
       <recent name="E:\Project\skincare-platform-frontend\src\modules\disease\application\queries\get-by-id" />
       <recent name="E:\Project\skincare-platform-frontend\src\modules\disease\application\queries\get-all" />
     </key>
@@ -137,7 +151,13 @@
       <workItem from="1777110268635" duration="923000" />
       <workItem from="1777111418076" duration="19653000" />
       <workItem from="1777298076026" duration="36000" />
-      <workItem from="1777361050377" duration="21677000" />
+      <workItem from="1777361050377" duration="23376000" />
+      <workItem from="1777401637103" duration="8822000" />
+      <workItem from="1777442422413" duration="2116000" />
+      <workItem from="1777535059012" duration="13491000" />
+      <workItem from="1777788509189" duration="28049000" />
+      <workItem from="1778417196534" duration="614000" />
+      <workItem from="1778577586815" duration="6934000" />
     </task>
     <task id="LOCAL-00001" summary="FEATURE: Initial base and Disease feature">
       <option name="closed" value="true" />
@@ -147,7 +167,23 @@
       <option name="project" value="LOCAL" />
       <updated>1777110461317</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="FEATURE: Initial base and Disease feature">
+      <option name="closed" value="true" />
+      <created>1777389766397</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1777389766397</updated>
+    </task>
+    <task id="LOCAL-00003" summary="FEATURE: Add first app icon">
+      <option name="closed" value="true" />
+      <created>1777405405052</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1777405405052</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -171,6 +207,8 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="FEATURE: Initial base and Disease feature" />
-    <option name="LAST_COMMIT_MESSAGE" value="FEATURE: Initial base and Disease feature" />
+    <MESSAGE value="FEATURE: Add first app icon" />
+    <MESSAGE value="Initial commit from Create Next App" />
+    <option name="LAST_COMMIT_MESSAGE" value="FEATURE: Add first app icon" />
   </component>
 </project>

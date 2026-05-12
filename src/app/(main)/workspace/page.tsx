@@ -5,11 +5,13 @@ import {useRouter, useSearchParams} from "next/navigation";
 import {
     mockClinicGateway,
     ClientProfile,
+    ConfirmedCondition,
     ConditionSuggestion,
     PricingBreakdown,
     ProgressReport,
     TreatmentSession,
 } from "@/modules/clinic";
+import type {SeverityLevel} from "@/modules/clinic/domain/types";
 
 import {Card} from "@/shared/ui/card/Card";
 import {TextArea} from "@/shared/ui/typography/TextArea";
@@ -33,6 +35,14 @@ const statusVariant: Record<TreatmentSession["status"], "neutral" | "warning" | 
     completed: "success",
 };
 
+type ClientLifecycleStatus = "active" | "in_treatment" | "completed";
+
+const getClientLifecycleStatus = (clientSessions: TreatmentSession[]): ClientLifecycleStatus => {
+    if (clientSessions.length === 0) return "active";
+    if (clientSessions.some((session) => session.status !== "completed")) return "in_treatment";
+    return "completed";
+};
+
 export default function WorkspacePage() {
     const router = useRouter();
     const searchParams = useSearchParams();
@@ -42,14 +52,39 @@ export default function WorkspacePage() {
 
     const [clients, setClients] = useState<ClientProfile[]>([]);
     const [selectedClientId, setSelectedClientId] = useState<string>("");
+    const [clientSearchQuery, setClientSearchQuery] = useState("");
+    const [clientStatusFilter, setClientStatusFilter] = useState<"all" | ClientLifecycleStatus>("all");
+    const [clientStatusMap, setClientStatusMap] = useState<Record<string, ClientLifecycleStatus>>({});
 
     const [suggestions, setSuggestions] = useState<ConditionSuggestion[]>([]);
+    const [confirmedConditions, setConfirmedConditions] = useState<ConfirmedCondition[]>([]);
+    const [dismissedSuggestionIds, setDismissedSuggestionIds] = useState<string[]>([]);
+    const [conditionSeverity, setConditionSeverity] = useState<SeverityLevel>("moderate");
+    const [manualConditionName, setManualConditionName] = useState("");
+    const [isSavingCondition, setIsSavingCondition] = useState(false);
     const [sessions, setSessions] = useState<TreatmentSession[]>([]);
     const [pricing, setPricing] = useState<PricingBreakdown | null>(null);
+    const [activePlanId, setActivePlanId] = useState<string | null>(null);
+    const [discountAmountInput, setDiscountAmountInput] = useState("");
+    const [isApplyingDiscount, setIsApplyingDiscount] = useState(false);
     const [progress, setProgress] = useState<ProgressReport | null>(null);
     const [eventCount, setEventCount] = useState<number>(0);
     const [showCreateClientModal, setShowCreateClientModal] = useState(false);
     const [isCreatingClient, setIsCreatingClient] = useState(false);
+    const [showEditClientModal, setShowEditClientModal] = useState(false);
+    const [isUpdatingClient, setIsUpdatingClient] = useState(false);
+    const [editClientFormError, setEditClientFormError] = useState<string | null>(null);
+    const [editClientForm, setEditClientForm] = useState({
+        fullName: "",
+        phone: "",
+        age: "",
+        gender: "female",
+        notes: "",
+    });
+    const [scheduleSessionIndex, setScheduleSessionIndex] = useState("");
+    const [scheduleDateTime, setScheduleDateTime] = useState("");
+    const [scheduleSessionError, setScheduleSessionError] = useState<string | null>(null);
+    const [isSchedulingSession, setIsSchedulingSession] = useState(false);
 
     const [clientFormError, setClientFormError] = useState<string | null>(null);
 
@@ -67,23 +102,54 @@ export default function WorkspacePage() {
         [clients, selectedClientId]
     );
 
+    const filteredClients = useMemo(() => {
+        return clients.filter((client) => {
+            const normalizedQuery = clientSearchQuery.trim().toLowerCase();
+            const matchesSearch =
+                normalizedQuery.length === 0 ||
+                client.fullName.toLowerCase().includes(normalizedQuery) ||
+                client.phone.toLowerCase().includes(normalizedQuery);
+
+            const status = clientStatusMap[client.id] || "active";
+            const matchesStatus = clientStatusFilter === "all" || status === clientStatusFilter;
+            return matchesSearch && matchesStatus;
+        });
+    }, [clients, clientSearchQuery, clientStatusFilter, clientStatusMap]);
+
+    const refreshClientStatuses = useCallback(async (allClients: ClientProfile[]) => {
+        const nextEntries = await Promise.all(
+            allClients.map(async (client) => {
+                const clientSessions = await mockClinicGateway.listSessions(client.id);
+                return [client.id, getClientLifecycleStatus(clientSessions)] as const;
+            })
+        );
+        setClientStatusMap(Object.fromEntries(nextEntries));
+    }, []);
+
     const loadClientData = useCallback(async (clientId: string) => {
-        const [newSuggestions, clientSessions, treatmentPlan, events] = await Promise.all([
+        const [newSuggestions, clientSessions, treatmentPlan, events, confirmed] = await Promise.all([
             mockClinicGateway.calculateConditionMatch(clientId),
             mockClinicGateway.listSessions(clientId),
             mockClinicGateway.getClientPlan(clientId),
             mockClinicGateway.getEvents(clientId),
+            mockClinicGateway.listConfirmedConditions(clientId),
         ]);
 
         setSuggestions(newSuggestions);
         setSessions(clientSessions);
+        setConfirmedConditions(confirmed);
         setEventCount(events.length);
+        setClientStatusMap((prev) => ({ ...prev, [clientId]: getClientLifecycleStatus(clientSessions) }));
 
         if (treatmentPlan) {
             const pricingData = await mockClinicGateway.getPlanPricing(treatmentPlan.id);
             setPricing(pricingData);
+            setActivePlanId(treatmentPlan.id);
+            setDiscountAmountInput(String(treatmentPlan.discountAmount ?? 0));
         } else {
             setPricing(null);
+            setActivePlanId(null);
+            setDiscountAmountInput("");
         }
 
         const timeline = await mockClinicGateway.viewProgressTimeline(clientId);
@@ -99,6 +165,7 @@ export default function WorkspacePage() {
             const allClients = await mockClinicGateway.listClients();
 
             setClients(allClients);
+            await refreshClientStatuses(allClients);
 
             if (allClients.length > 0) {
                 const first = allClients[0].id;
@@ -110,7 +177,7 @@ export default function WorkspacePage() {
         } finally {
             setIsLoading(false);
         }
-    }, [loadClientData]);
+    }, [loadClientData, refreshClientStatuses]);
 
     /* initial load */
     useEffect(() => {
@@ -120,6 +187,7 @@ export default function WorkspacePage() {
     /* refresh when selecting a client */
     useEffect(() => {
         if (!selectedClientId) return;
+        setDismissedSuggestionIds([]);
         void loadClientData(selectedClientId);
     }, [selectedClientId, loadClientData]);
 
@@ -129,6 +197,14 @@ export default function WorkspacePage() {
             setShowCreateClientModal(true);
         }
     }, [searchParams]);
+
+    useEffect(() => {
+        if (!sessions.length) return;
+        if (!scheduleSessionIndex) {
+            const nextSession = sessions.find((session) => session.status !== "completed") || sessions[0];
+            setScheduleSessionIndex(String(nextSession.sessionIndex));
+        }
+    }, [sessions, scheduleSessionIndex]);
 
     const resetClientForm = () => {
         setClientForm({
@@ -187,16 +263,102 @@ export default function WorkspacePage() {
         }
     };
 
+    const openEditClientModal = () => {
+        if (!selectedClient) return;
+        setEditClientForm({
+            fullName: selectedClient.fullName,
+            phone: selectedClient.phone,
+            age: String(selectedClient.age),
+            gender: selectedClient.gender,
+            notes: selectedClient.notes || "",
+        });
+        setEditClientFormError(null);
+        setShowEditClientModal(true);
+    };
+
+    const handleUpdateClient = async () => {
+        if (!selectedClientId) return;
+        const ageNumber = Number(editClientForm.age);
+
+        if (!editClientForm.fullName.trim() || !editClientForm.phone.trim()) {
+            setEditClientFormError("نام کلاینت و شماره تماس الزامی است.");
+            return;
+        }
+        if (!Number.isFinite(ageNumber) || ageNumber <= 0) {
+            setEditClientFormError("سن کلاینت باید یک عدد معتبر باشد.");
+            return;
+        }
+
+        try {
+            setIsUpdatingClient(true);
+            setEditClientFormError(null);
+            await mockClinicGateway.updateClient(selectedClientId, {
+                fullName: editClientForm.fullName.trim(),
+                phone: editClientForm.phone.trim(),
+                age: ageNumber,
+                gender: editClientForm.gender as ClientProfile["gender"],
+                notes: editClientForm.notes.trim() || undefined,
+            });
+
+            const allClients = await mockClinicGateway.listClients();
+            setClients(allClients);
+            setShowEditClientModal(false);
+        } catch (err) {
+            setEditClientFormError(err instanceof Error ? err.message : "ویرایش کلاینت انجام نشد.");
+        } finally {
+            setIsUpdatingClient(false);
+        }
+    };
+
+    const handleConfirmSuggestedCondition = async (conditionId: string) => {
+        if (!selectedClientId) return;
+        try {
+            setIsSavingCondition(true);
+            await mockClinicGateway.confirmCondition(selectedClientId, conditionId, conditionSeverity);
+            await loadClientData(selectedClientId);
+        } finally {
+            setIsSavingCondition(false);
+        }
+    };
+
+    const handleAddManualCondition = async () => {
+        if (!selectedClientId || !manualConditionName.trim()) return;
+        try {
+            setIsSavingCondition(true);
+            await mockClinicGateway.addManualCondition(selectedClientId, manualConditionName.trim(), conditionSeverity);
+            setManualConditionName("");
+            await loadClientData(selectedClientId);
+        } finally {
+            setIsSavingCondition(false);
+        }
+    };
+
     const handleGenerateTreatmentPlan = async () => {
         if (!selectedClientId) return;
 
         const plan = await mockClinicGateway.generateTreatmentPlan(selectedClientId);
         const pricingInfo = await mockClinicGateway.getPlanPricing(plan.id);
 
+        setActivePlanId(plan.id);
+        setDiscountAmountInput(String(plan.discountAmount ?? 0));
         setPricing(pricingInfo);
 
         const newSessions = await mockClinicGateway.listSessions(selectedClientId);
         setSessions(newSessions);
+    };
+
+    const handleApplyDiscount = async () => {
+        if (!activePlanId) return;
+        const discount = Number(discountAmountInput);
+        if (!Number.isFinite(discount) || discount < 0) return;
+
+        try {
+            setIsApplyingDiscount(true);
+            const pricingInfo = await mockClinicGateway.applyDiscount(activePlanId, discount);
+            setPricing(pricingInfo);
+        } finally {
+            setIsApplyingDiscount(false);
+        }
     };
 
     const handleCompleteNextSession = async () => {
@@ -244,6 +406,32 @@ export default function WorkspacePage() {
         setProgress(newProgress);
 
         await loadClientData(selectedClientId);
+    };
+
+    const handleRescheduleSession = async () => {
+        if (!activePlanId) return;
+        const sessionIndex = Number(scheduleSessionIndex);
+        if (!Number.isFinite(sessionIndex) || sessionIndex <= 0 || !scheduleDateTime) {
+            setScheduleSessionError("شماره جلسه و زمان معتبر وارد کنید.");
+            return;
+        }
+
+        try {
+            setIsSchedulingSession(true);
+            setScheduleSessionError(null);
+            await mockClinicGateway.scheduleSession(
+                activePlanId,
+                sessionIndex,
+                new Date(scheduleDateTime).toISOString()
+            );
+            if (selectedClientId) {
+                await loadClientData(selectedClientId);
+            }
+        } catch (err) {
+            setScheduleSessionError(err instanceof Error ? err.message : "زمان‌بندی جلسه انجام نشد.");
+        } finally {
+            setIsSchedulingSession(false);
+        }
     };
 
     const handleResetMock = async () => {
@@ -370,6 +558,75 @@ export default function WorkspacePage() {
                 </div>
             </Modal>
 
+            {/* ------------------ Modal: Edit Client ------------------ */}
+            <Modal
+                open={showEditClientModal}
+                onClose={() => setShowEditClientModal(false)}
+                title="ویرایش کلاینت"
+                description="اطلاعات پایه کلاینت را به‌روزرسانی کنید."
+                size="lg"
+            >
+                <div className="space-y-4">
+                    <Input
+                        id="edit-client-full-name"
+                        label="نام و نام خانوادگی"
+                        value={editClientForm.fullName}
+                        onChange={(e) => setEditClientForm((prev) => ({...prev, fullName: e.target.value}))}
+                        required
+                    />
+                    <Input
+                        id="edit-client-phone"
+                        label="شماره تماس"
+                        value={editClientForm.phone}
+                        onChange={(e) => setEditClientForm((prev) => ({...prev, phone: e.target.value}))}
+                        required
+                    />
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                        <Input
+                            id="edit-client-age"
+                            label="سن"
+                            type="number"
+                            min={1}
+                            value={editClientForm.age}
+                            onChange={(e) => setEditClientForm((prev) => ({...prev, age: e.target.value}))}
+                            required
+                        />
+                        <Select
+                            id="edit-client-gender"
+                            label="جنسیت"
+                            value={editClientForm.gender}
+                            onChange={(value) => setEditClientForm((prev) => ({...prev, gender: value}))}
+                            options={[
+                                {value: "female", label: "زن"},
+                                {value: "male", label: "مرد"},
+                                {value: "other", label: "سایر"},
+                            ]}
+                        />
+                    </div>
+                    <Textarea
+                        id="edit-client-notes"
+                        label="یادداشت"
+                        value={editClientForm.notes}
+                        onChange={(e) => setEditClientForm((prev) => ({...prev, notes: e.target.value}))}
+                    />
+
+                    {editClientFormError && (
+                        <p className="text-body2 text-error-600" role="alert">
+                            {editClientFormError}
+                        </p>
+                    )}
+
+                    <div className="flex justify-end gap-3 pt-1">
+                        <Button variant="secondary" onClick={() => setShowEditClientModal(false)}>
+                            انصراف
+                        </Button>
+                        <Button onClick={handleUpdateClient} isLoading={isUpdatingClient}>
+                            ذخیره تغییرات
+                        </Button>
+                    </div>
+                </div>
+            </Modal>
+
             {/* ------------------ Header ------------------ */}
             <Card
                 className="border-none bg-gradient-to-r from-primary-600 via-primary-500 to-primary-400 text-white shadow-lg shadow-neutral-900/20">
@@ -399,19 +656,85 @@ export default function WorkspacePage() {
                 <div className="space-y-5 p-5">
                     <div className="flex items-center justify-between">
                         <TextArea variant="subtitle">انتخاب کلاینت</TextArea>
-                        <Button size="sm" onClick={() => setShowCreateClientModal(true)}>
-                            + کلاینت جدید
-                        </Button>
+                        <div className="flex gap-2">
+                            <Button size="sm" variant="secondary" onClick={openEditClientModal} disabled={!selectedClientId}>
+                                ویرایش
+                            </Button>
+                            <Button size="sm" onClick={() => setShowCreateClientModal(true)}>
+                                + کلاینت جدید
+                            </Button>
+                        </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                        <Input
+                            id="client-search"
+                            label="جستجوی کلاینت"
+                            value={clientSearchQuery}
+                            onChange={(event) => setClientSearchQuery(event.target.value)}
+                            placeholder="نام یا شماره تماس"
+                        />
+                        <Select
+                            id="client-status-filter"
+                            label="فیلتر وضعیت"
+                            value={clientStatusFilter}
+                            onChange={(value) => setClientStatusFilter(value as "all" | ClientLifecycleStatus)}
+                            options={[
+                                { value: "all", label: "همه وضعیت‌ها" },
+                                { value: "active", label: "Active" },
+                                { value: "in_treatment", label: "InTreatment" },
+                                { value: "completed", label: "Completed" },
+                            ]}
+                        />
                     </div>
 
                     <Select
                         value={selectedClientId}
                         onChange={setSelectedClientId}
-                        options={clients.map((c) => ({
-                            value: c.id,
-                            label: `${c.fullName} - ${c.phone}`,
+                        options={filteredClients.map((client) => ({
+                            value: client.id,
+                            label: `${client.fullName} - ${client.phone}`,
                         }))}
+                        placeholder={filteredClients.length ? "انتخاب کلاینت..." : "کلاینتی پیدا نشد"}
                     />
+
+                    <div className="space-y-2">
+                        {filteredClients.slice(0, 5).map((client) => {
+                            const status = clientStatusMap[client.id] || "active";
+                            return (
+                                <button
+                                    key={client.id}
+                                    type="button"
+                                    onClick={() => setSelectedClientId(client.id)}
+                                    className={`flex w-full items-center justify-between rounded-xl border px-3 py-2 text-right transition ${
+                                        selectedClientId === client.id
+                                            ? "border-primary-300 bg-primary-50"
+                                            : "border-neutral-200 bg-white hover:border-primary-200 hover:bg-primary-50/40"
+                                    }`}
+                                >
+                                    <div className="space-y-0.5">
+                                        <TextArea variant="body2">{client.fullName}</TextArea>
+                                        <TextArea variant="caption">{client.phone}</TextArea>
+                                    </div>
+                                    <Badge
+                                        variant={
+                                            status === "completed"
+                                                ? "success"
+                                                : status === "in_treatment"
+                                                    ? "warning"
+                                                    : "neutral"
+                                        }
+                                    >
+                                        {status === "completed"
+                                            ? "Completed"
+                                            : status === "in_treatment"
+                                                ? "InTreatment"
+                                                : "Active"}
+                                    </Badge>
+                                </button>
+                            );
+                        })}
+                    </div>
 
                     <div className="rounded-lg border border-neutral-200 bg-neutral-50 px-3 py-2">
                         <TextArea variant="caption" className="text-neutral-700">

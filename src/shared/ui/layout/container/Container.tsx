@@ -1,5 +1,5 @@
 import React from 'react';
-import { cn } from '../../../utils/cn';
+import { cn } from '@/shared/utils';
 
 export interface ContainerProps {
   children: React.ReactNode;

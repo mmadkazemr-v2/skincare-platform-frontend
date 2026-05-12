@@ -136,23 +136,37 @@ export default function MainLayout({children}: { children: React.ReactNode }) {
         return "home";
     };
 
+    const appNameFa = "همراه پوست";
+
     return (
         <>
-            <main className="mx-auto w-full max-w-md px-4 pb-[calc(var(--layout-bottom-nav-height)+24px)] pt-5">
-                <div className="sticky top-2 z-30 mb-2 rounded-2xl border border-neutral-200/80 bg-white/90 px-4 py-3 shadow-soft backdrop-blur">
-                    <div className="flex items-center justify-between gap-3">
-                        <div className="min-w-0 space-y-0.5">
+            <main className="mx-auto w-full max-w-md px-4 pb-[calc(var(--layout-bottom-nav-height)+24px)] pt-4">
+                <div className="sticky top-2 z-30 mb-2 rounded-2xl border border-neutral-200/80 bg-white/90 px-3.5 py-2.5 shadow-soft backdrop-blur">
+                    <div className="flex items-center justify-between gap-2.5">
+                        <button
+                            type="button"
+                            onClick={() => router.push("/")}
+                            className="group shrink-0 p-0"
+                            aria-label={appNameFa}
+                            title={appNameFa}
+                        >
+                            <img
+                                src="/icons/logo.png"
+                                alt={appNameFa}
+                                className="h-9 w-9 shrink-0 transition-all group-hover:opacity-90 group-active:scale-95"
+                            />
+                        </button>
+
+                        <div className="min-w-0 flex-1 space-y-0.5">
                             <TextArea variant="caption" className="text-neutral-600">
                                 {topBarMeta.label}
                             </TextArea>
-                            <TextArea variant="subtitle" className="truncate text-neutral-900">
+                            <TextArea variant="body2" className="truncate text-neutral-900">
                                 {topBarMeta.title}
                             </TextArea>
-                            <TextArea variant="caption" className="truncate text-neutral-600">
-                                {topBarMeta.description}
-                            </TextArea>
                         </div>
-                        {topBarMeta.action}
+
+                        {topBarMeta.action ? <div className="shrink-0">{topBarMeta.action}</div> : null}
                     </div>
                 </div>
                 {children}

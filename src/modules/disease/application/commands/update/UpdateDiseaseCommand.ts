@@ -1,12 +1,21 @@
-import { IRequest } from '@/core/mediator/types';
-import { Disease } from '../../../domain/entities/Disease';
-import { UpdateDiseaseDTO } from '../../../api/disease.api';
+import type {IRequest} from "@/core/mediator/types";
+import type {UpdateDiseaseResult} from "./UpdateDiseaseResult";
 
-export class UpdateDiseaseCommand implements IRequest<Disease> {
-  readonly requestType = 'UpdateDiseaseCommand';
+export type UpdateDiseaseCommandProps = {
+    id: string;
+    name: string;
+    category: string;
+    description: string;
+    relatedSymptomIds: string[];
+    relatedSkinFeatureIds: string[];
+    suggestedTreatmentIds: string[];
+    treatmentDurationInDays: number;
+    isActive: boolean;
+    requestedByExpertId?: string;
+};
 
-  constructor(
-    public readonly id: string,
-    public readonly data: UpdateDiseaseDTO
-  ) {}
+export class UpdateDiseaseCommand implements IRequest<UpdateDiseaseResult> {
+    readonly requestType = "UpdateDiseaseCommand";
+
+    constructor(public readonly props: UpdateDiseaseCommandProps) {}
 }

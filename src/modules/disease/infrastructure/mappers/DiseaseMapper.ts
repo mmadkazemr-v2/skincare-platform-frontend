@@ -1,4 +1,4 @@
-import {Disease,} from '@/modules/disease';
+import { Disease } from '../../domain/entities/Disease';
 import {DiseaseDTO} from '../../api/disease.api';
 
 export class DiseaseMapper {
@@ -6,8 +6,15 @@ export class DiseaseMapper {
         return Disease.create({
             id: dto.id,
             name: dto.name,
+            nameEn: dto.englishName,
+            category: dto.category,
+            prevalence: dto.prevalence,
             description: dto.description,
             symptoms: dto.symptoms,
+            causes: dto.causes,
+            treatments: dto.treatments,
+            prevention: dto.prevention,
+            statistics: dto.statistics,
             severity: dto.severity,
             imageUrl: dto.imageUrl,
             createdAt: dto.createdAt,

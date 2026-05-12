@@ -1,9 +1,30 @@
+export type DiseaseSeverity = 'mild' | 'moderate' | 'severe';
+
+export interface DiseaseTreatment {
+  type: string;
+  items: string[];
+}
+
+export interface DiseaseStatistics {
+  prevalence: string;
+  ageRange: string;
+  gender: string;
+  chronic: string;
+}
+
 export interface DiseaseProps {
   id: string;
   name: string;
+  nameEn: string;
+  category: string;
+  prevalence: string;
   description: string;
   symptoms: string[];
-  severity: 'mild' | 'moderate' | 'severe';
+  causes?: string[];
+  treatments?: DiseaseTreatment[];
+  prevention?: string[];
+  statistics?: DiseaseStatistics;
+  severity: DiseaseSeverity;
   imageUrl?: string;
   createdAt: string;
   updatedAt: string;
@@ -24,6 +45,18 @@ export class Disease {
     return this.props.name;
   }
 
+  get nameEn(): string {
+    return this.props.nameEn;
+  }
+
+  get category(): string {
+    return this.props.category;
+  }
+
+  get prevalence(): string {
+    return this.props.prevalence;
+  }
+
   get description(): string {
     return this.props.description;
   }
@@ -32,7 +65,23 @@ export class Disease {
     return [...this.props.symptoms];
   }
 
-  get severity(): 'mild' | 'moderate' | 'severe' {
+  get causes(): string[] {
+    return [...(this.props.causes ?? [])];
+  }
+
+  get treatments(): DiseaseTreatment[] {
+    return [...(this.props.treatments ?? [])];
+  }
+
+  get prevention(): string[] {
+    return [...(this.props.prevention ?? [])];
+  }
+
+  get statistics(): DiseaseStatistics | undefined {
+    return this.props.statistics;
+  }
+
+  get severity(): DiseaseSeverity {
     return this.props.severity;
   }
 

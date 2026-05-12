@@ -1,21 +1,18 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { QUERY_KEYS } from '@/core/query';
-import { diseaseService } from '../../application/services/DiseaseService';
-import { CreateDiseaseDTO } from '../../api/disease.api';
-import { useToast } from '@/shared/hooks/use-toast';
+"use client";
+
+import {useMutation} from "@tanstack/react-query";
+import {queryClient} from "@/core/query/queryClient";
+import {QUERY_KEYS} from "@/core/query/queryDefaults";
+import {mediator} from "@/core/mediator/Mediator";
+import {CreateDiseaseCommand} from "@/modules/disease/application/commands/create/CreateDiseaseCommand";
+import type {CreateDiseaseDTO} from "@/modules/disease/api";
+import {Disease} from "@/modules/disease/domain/entities/Disease";
 
 export function useCreateDisease() {
-  const queryClient = useQueryClient();
-  const { success, error } = useToast();
-
-  return useMutation({
-    mutationFn: (data: CreateDiseaseDTO) => diseaseService.createDisease(data),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: QUERY_KEYS.diseases });
-      success('بیماری با موفقیت ایجاد شد');
-    },
-    onError: () => {
-      error('خطا در ایجاد بیماری');
-    },
-  });
+    return useMutation<Disease, Error, CreateDiseaseDTO>({
+        mutationFn: (input) => mediator.send(new CreateDiseaseCommand(input)),
+        onSuccess: async () => {
+            await queryClient.invalidateQueries({queryKey: QUERY_KEYS.diseases});
+        },
+    });
 }

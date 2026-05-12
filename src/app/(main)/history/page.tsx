@@ -1,46 +1,43 @@
 "use client";
 
-import React, {useState} from "react";
+import React, {useMemo, useState} from "react";
 import {Card, TreatmentHistoryCard} from "@/shared/ui/card";
 import {TextArea} from "@/shared/ui/typography/TextArea";
-import {Badge} from "@/shared/ui/badge";
 import {Tabs} from "@/shared/ui/tabs";
 import {SearchBar} from "@/shared/ui/search-bar";
 import {useRouter} from "next/navigation";
+import {useDiseases} from "@/modules/disease";
 
 export default function HistoryPage() {
     const [searchQuery, setSearchQuery] = useState("");
     const router = useRouter();
 
-    const scanHistory = [
-        {
-            id: "1",
-            date: "1403/02/15",
-            time: "14:30",
-            disease: "آکنه التهابی",
-            severity: "moderate" as const,
-            confidence: 92,
-            image: "/placeholder-scan.jpg",
-        },
-        {
-            id: "2",
-            date: "1403/02/10",
-            time: "09:15",
-            disease: "اگزما",
-            severity: "mild" as const,
-            confidence: 87,
-            image: "/placeholder-scan.jpg",
-        },
-        {
-            id: "3",
-            date: "1403/01/28",
-            time: "16:45",
-            disease: "پسوریازیس",
-            severity: "severe" as const,
-            confidence: 95,
-            image: "/placeholder-scan.jpg",
-        },
-    ];
+    const {data: diseaseEntities = []} = useDiseases();
+
+    const diseaseCatalog = useMemo(() => diseaseEntities.map((item) => item.toJSON()), [diseaseEntities]);
+
+    const scanHistory = useMemo(() => {
+        const fallback = [
+            {name: "آکنه", severity: "moderate" as const},
+            {name: "اگزما", severity: "mild" as const},
+            {name: "پسوریازیس", severity: "severe" as const},
+        ];
+
+        return [0, 1, 2].map((index) => {
+            const disease = diseaseCatalog[index];
+            const fallbackDisease = fallback[index];
+            return {
+                id: `scan_${index + 1}`,
+                date: ["1403/02/15", "1403/02/10", "1403/01/28"][index],
+                time: ["14:30", "09:15", "16:45"][index],
+                disease: disease?.name || fallbackDisease.name,
+                diseaseId: disease?.id || "",
+                severity: disease?.severity || fallbackDisease.severity,
+                confidence: [92, 87, 95][index],
+                image: "/placeholder-scan.jpg",
+            };
+        });
+    }, [diseaseCatalog]);
 
     const consultations = [
         {
@@ -61,19 +58,6 @@ export default function HistoryPage() {
         },
     ];
 
-    const getStatusVariant = (status: string) => {
-        switch (status) {
-            case "completed":
-                return "success";
-            case "pending":
-                return "warning";
-            case "cancelled":
-                return "danger";
-            default:
-                return "default";
-        }
-    };
-
     const filteredScanHistory = scanHistory.filter((scan) =>
         `${scan.disease} ${scan.date} ${scan.time}`.includes(searchQuery)
     );
@@ -81,12 +65,6 @@ export default function HistoryPage() {
     const filteredConsultations = consultations.filter((consultation) =>
         `${consultation.doctor} ${consultation.specialty} ${consultation.notes} ${consultation.date}`.includes(searchQuery)
     );
-
-    const diseaseRouteByName: Record<string, string> = {
-        "آکنه التهابی": "1",
-        "اگزما": "2",
-        "پسوریازیس": "3",
-    };
 
     const tabs = [
         {
@@ -105,7 +83,10 @@ export default function HistoryPage() {
                             progress={scan.confidence}
                             beforeImage={scan.image}
                             afterImage={scan.image}
-                            onClick={() => router.push(`/diseases/${diseaseRouteByName[scan.disease] || "1"}`)}
+                            onClick={() => {
+                                if (!scan.diseaseId) return;
+                                router.push(`/diseases/${scan.diseaseId}`);
+                            }}
                         />
                     ))}
                 </div>

@@ -1,24 +1,8 @@
-import { IRequest, IRequestHandler } from '@/core/mediator/types';
-import { Disease } from '@/modules/disease';
-import { DiseaseRepository } from '@/modules/disease';
-import { NotFoundError } from '@/core/errors';
+import { IRequest } from '@/core/mediator/types';
+import { GetDiseaseByIdResponse } from './GetDiseaseByIdResponse';
 
-export class GetDiseaseByIdQuery implements IRequest<Disease> {
+export class GetDiseaseByIdQuery implements IRequest<GetDiseaseByIdResponse> {
   readonly requestType = 'GetDiseaseByIdQuery';
 
   constructor(public readonly id: string) {}
-}
-
-export class GetDiseaseByIdQueryHandler implements IRequestHandler<GetDiseaseByIdQuery, Disease> {
-  constructor(private repository: DiseaseRepository) {}
-
-  async handle(query: GetDiseaseByIdQuery): Promise<Disease> {
-    const disease = await this.repository.findById(query.id);
-    
-    if (!disease) {
-      throw new NotFoundError(`Disease with id ${query.id} not found`);
-    }
-
-    return disease;
-  }
 }

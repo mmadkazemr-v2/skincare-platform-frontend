@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import { useDiseases } from '../hooks/useDiseases';
-import { DiseaseList } from '../components/DiseaseList';
+import { useDiseases } from '@/modules/disease';
+import { DiseaseList } from '@/modules/disease';
 import { PageHeader } from '@/shared/ui/layout/page-header';
 import { Container } from '@/shared/ui/layout/container';
 import { Section } from '@/shared/ui/layout/section';

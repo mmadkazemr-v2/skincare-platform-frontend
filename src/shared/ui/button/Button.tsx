@@ -33,9 +33,8 @@ export const Button: React.FC<ButtonProps> = ({
                                                   ...props
                                               }) => {
     const baseStyles =
-        "relative inline-flex items-center justify-center gap-2 rounded-button text-body2 font-medium transition-all active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400/70 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-45 disabled:shadow-none";
+        "relative inline-flex items-center justify-center gap-2 rounded-button text-body2 font-medium transition-all active:scale-[0.985] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-200/70 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-45 disabled:shadow-none";
 
-    // --- 1) Normalize variants ---
     const normalizeVariant = (v: ButtonProps["variant"]) => {
         if (v === "danger") return "destructive";
         if (v === "ghost") return "iconGhost";
@@ -61,16 +60,16 @@ export const Button: React.FC<ButtonProps> = ({
     const variantStyles = {
         primary: "bg-primary-600 text-white shadow-soft hover:bg-primary-700 active:bg-primary-800",
         secondary:
-            "border border-primary-500 bg-white text-primary-600 hover:bg-primary-50 active:bg-primary-200",
-        text: "bg-transparent text-primary-600 hover:text-primary-700 active:text-primary-800",
+            "border border-neutral-200 bg-white text-primary-600 hover:bg-primary-50 active:bg-primary-100",
+        text: "bg-transparent text-primary-600 hover:bg-primary-50 active:bg-primary-100",
         destructive:
             "bg-error-600 text-white shadow-soft hover:bg-error-700 active:bg-error-800",
 
         iconFilled:
-            "rounded-full bg-primary-50 text-primary-600 hover:bg-primary-200 active:bg-primary-300",
+            "rounded-full bg-primary-50 text-primary-600 hover:bg-primary-100 active:bg-primary-200",
 
         iconOutline:
-            "rounded-full border border-primary-500 bg-white text-primary-600 hover:bg-primary-50 active:bg-primary-100",
+            "rounded-full border border-neutral-200 bg-white text-primary-600 hover:bg-primary-50 active:bg-primary-100",
 
         iconGhost:
             "rounded-full bg-transparent text-primary-600 hover:bg-primary-50 active:bg-primary-100",
@@ -91,7 +90,7 @@ export const Button: React.FC<ButtonProps> = ({
                 baseStyles,
                 variantStyles[safeVariant],
                 safeVariant.startsWith("icon") ? sizeStyles.icon : sizeStyles[size],
-                safeVariant === "text" && "h-auto p-0",
+                safeVariant === "text" && "h-auto p-0 rounded-none",
                 fullWidth && "w-full",
                 className
             )}

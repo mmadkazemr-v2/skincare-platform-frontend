@@ -1,1 +1,0 @@
-export { DiseaseService } from './DiseaseService';

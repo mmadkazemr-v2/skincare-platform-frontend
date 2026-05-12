@@ -1,1 +1,2 @@
-export { DiseaseRepositoryImpl, diseaseRepository } from './DiseaseRepositoryImpl';
+export { DiseaseApiRepository } from './DiseaseApiRepository';
+export { DiseaseQueryRepositoryImpl, diseaseQueryRepository } from './DiseaseQueryRepositoryImpl';

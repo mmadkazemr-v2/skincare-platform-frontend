@@ -37,10 +37,11 @@ export default function LoginPage() {
                 <div className="space-y-4 text-center">
 
                     {/* Logo */}
-                    <div
-                        className="mx-auto flex h-16 w-16 items-center justify-center rounded-xl bg-primary-600 text-white text-2xl font-bold shadow-md shadow-primary-900/10">
-                        S
-                    </div>
+                    <img
+                        src="/icons/logo.png"
+                        alt="همراه پوست"
+                        className="mx-auto h-16 w-16 rounded-2xl object-cover shadow-md shadow-primary-900/10"
+                    />
 
                     <div className="space-y-2">
                         <TextArea variant="title" className="text-neutral-900">
